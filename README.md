@@ -11,15 +11,14 @@ SIA 是面向桌面和路由器的订阅与分流管理工具。导入订阅后�
 
 ## 安装
 
+本次 v0.1.21 发布提供 Windows x64 和 NanoPi R28S 安装包。[下载与 SHA-256 校验文件](https://github.com/ZYL88669/SIA/releases/tag/v0.1.21)
+
 | 设备 | 安装包 | 要求 |
 | --- | --- | --- |
 | NanoPi R28S | SIA-0.1.21-OpenWrt-NanoPi-R28S-aarch64_generic.apk | FriendlyWrt/OpenWrt 25.12 系列，apk-tools 3.x，软件包架构为 aarch64_generic，已启用 LuCI |
 | Windows | SIA-0.1.21-Windows-x64-Setup.exe 或 SIA-0.1.21-Windows-x64-Portable.zip | Windows 10/11 x64 |
-| Android | SIA-0.1.3-Android-arm64-v8a.apk | Android 8.0/API 26 或更新，arm64-v8a |
-| Linux x86-64 | SIA-0.1.3-Linux-amd64.deb | Debian 或 Ubuntu 的 amd64 桌面 |
-| Linux ARM64 | SIA-0.1.3-Linux-arm64.deb | Debian 或 Ubuntu 的 arm64 桌面 |
 
-安装包位于 `dist/`，使用同版本的 SHA256SUMS 文件核对哈希。OpenWrt 公钥与 Android 签名由本地构建生成。Windows 安装器未做 Authenticode 签名。
+本地构建产物位于 `dist/`。使用同版本的 SHA256SUMS 文件核对哈希。Windows 安装器未做 Authenticode 签名。
 
 ### NanoPi R28S
 
@@ -58,13 +57,15 @@ SIA 是面向桌面和路由器的订阅与分流管理工具。导入订阅后�
 
 ### Android
 
+以下步骤适用于从源码构建的 Android 安装包。最低支持 Android 8.0（API 26），架构为 arm64-v8a。
+
 1. 安装 Android 专用 APK，打开 SIA 后导入订阅。
 2. 选节点并启动代理，按系统提示授权 VPN。已启动代理时也可用「连接 VPN」重新发起授权。
 3. 在 SIA 停止代理，或从 Android VPN 通知断开。使用通知断开后可在 SIA 重新连接 VPN。
 
 ### Linux
 
-根据设备架构选择对应包。以下命令以 amd64 为例。
+以下步骤适用于从源码构建的 Debian 或 Ubuntu 桌面安装包，支持 amd64 和 arm64。安装时使用你的构建产物文件名，以下以 amd64 为例。
 
 ```sh
 sudo apt install ./SIA-0.1.3-Linux-amd64.deb

@@ -76,9 +76,16 @@ def main() -> None:
     outputs = (*packages, source)
     if not options.windows:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        readme = readme.replace("](docs/", "](../docs/").replace("](THIRD-PARTY.md)", "](../THIRD-PARTY.md)")
-        (DIST / "安装说明.md").write_text(readme, encoding="utf-8")
-        outputs += ("安装说明.md",)
+        if options.openwrt:
+            instructions = f"SIA-{version}-OpenWrt-Install.md"
+            source_url = f"https://github.com/ZYL88669/SIA/blob/v{version}/"
+        else:
+            instructions = "安装说明.md"
+            source_url = "../"
+        readme = readme.replace("](docs/", f"]({source_url}docs/")
+        readme = readme.replace("](THIRD-PARTY.md)", f"]({source_url}THIRD-PARTY.md)")
+        (DIST / instructions).write_text(readme, encoding="utf-8")
+        outputs += (instructions,)
     records = []
     for name in sorted(outputs):
         with (DIST / name).open("rb") as handle:
