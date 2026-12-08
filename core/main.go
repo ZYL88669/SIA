@@ -31,6 +31,8 @@ const authenticatedPayloadLimit = 64 << 10
 type options struct {
 	platform, assets, state, geo string
 	port                         int
+	background                   bool
+	startupArgs                  []string
 }
 
 type panelInstance struct {
@@ -51,6 +53,9 @@ func parseOptions() (string, options, error) {
 	flags.StringVar(&opt.geo, "geo", "", "directory with geo data")
 	flags.StringVar(&opt.state, "state", "", "private settings directory")
 	flags.IntVar(&opt.port, "port", panelPort, "local panel port")
+	if action == "launch" {
+		flags.BoolVar(&opt.background, "background", false, "start the Windows tray in the background")
+	}
 	if err := flags.Parse(args); err != nil {
 		return "", opt, err
 	}
@@ -70,6 +75,15 @@ func parseOptions() (string, options, error) {
 		opt.geo = filepath.Join(assets, "geo")
 	}
 	opt.state, err = filepath.Abs(opt.state)
+	if err == nil && action == "launch" && opt.platform == "windows" {
+		opt.geo, err = filepath.Abs(opt.geo)
+		flags.Visit(func(flag *flag.Flag) {
+			switch flag.Name {
+			case "state", "assets", "geo", "port":
+				opt.startupArgs = append(opt.startupArgs, "-"+flag.Name, flag.Value.String())
+			}
+		})
+	}
 	return action, opt, err
 }
 

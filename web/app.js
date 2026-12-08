@@ -460,8 +460,8 @@
           ${button("更新", "core-update", `data-engine="${item}" aria-label="更新 ${name}" disabled`, "secondary btn-small")}
         </div>`).join("");
       return `<dialog class="rule-dialog core-update-dialog" aria-labelledby="core-update-title">
-        <header class="dialog-head"><h2 id="core-update-title">更新管理</h2>
-          ${button("关闭", "core-updates-close", "", "secondary btn-small")}</header>
+        <div class="dialog-head"><h2 id="core-update-title">更新管理</h2>
+          ${button("关闭", "core-updates-close", "", "secondary btn-small")}</div>
         <div class="dialog-body"><div class="core-update-list">${rows}</div></div>
       </dialog>`;
     }

@@ -4,6 +4,7 @@ SIA 是面向桌面和路由器的订阅与分流管理工具。导入订阅后�
 
 - **Windows** · 托盘管理与本地浏览器控制台。
 - **OpenWrt** · LuCI 控制台，支持所有局域网设备或指定 IPv4 地址分流。
+- **Android** · 手机端管理界面与 VPN 连接。
 - **分流** · 内置 456 条规则，支持自定义规则和中国域名及 IP 地域库。
 - **更新** · Mihomo、sing-box、规则库和 SIA 程序分别按需更新。
 
@@ -11,12 +12,13 @@ SIA 是面向桌面和路由器的订阅与分流管理工具。导入订阅后�
 
 ## 安装
 
-本次 v0.1.21 发布提供 Windows x64 和 NanoPi R28S 安装包。[下载与 SHA-256 校验文件](https://github.com/ZYL88669/SIA/releases/tag/v0.1.21)
+v0.1.22 提供 Windows x64、NanoPi R28S 和 Android 安装包。[下载与 SHA-256 校验文件](https://github.com/ZYL88669/SIA/releases/tag/v0.1.22)
 
 | 设备 | 安装包 | 要求 |
 | --- | --- | --- |
-| NanoPi R28S | SIA-0.1.21-OpenWrt-NanoPi-R28S-aarch64_generic.apk | FriendlyWrt/OpenWrt 25.12 系列，apk-tools 3.x，软件包架构为 aarch64_generic，已启用 LuCI |
-| Windows | SIA-0.1.21-Windows-x64-Setup.exe 或 SIA-0.1.21-Windows-x64-Portable.zip | Windows 10/11 x64 |
+| NanoPi R28S | SIA-0.1.22-OpenWrt-NanoPi-R28S-aarch64_generic.apk | FriendlyWrt/OpenWrt 25.12 系列，apk-tools 3.x，软件包架构为 aarch64_generic，已启用 LuCI |
+| Windows | SIA-0.1.22-Windows-x64-Setup.exe 或 SIA-0.1.22-Windows-x64-Portable.zip | Windows 10/11 x64 |
+| Android | SIA-0.1.22-Android-arm64-v8a.apk | Android 8.0（API 26）及以上，arm64-v8a |
 
 本地构建产物位于 `dist/`。使用同版本的 SHA256SUMS 文件核对哈希。Windows 安装器未做 Authenticode 签名。
 
@@ -26,7 +28,7 @@ SIA 是面向桌面和路由器的订阅与分流管理工具。导入订阅后�
 2. 在 Windows 上打开保存两个文件的目录，通过 PowerShell 上传 OpenWrt 包和公钥。将 `router-address` 替换为路由器的局域网地址。
 
    ```powershell
-   scp .\SIA-0.1.21-OpenWrt-NanoPi-R28S-aarch64_generic.apk .\SIA-OpenWrt-signing.pem.pub root@router-address:/tmp/
+   scp .\SIA-0.1.22-OpenWrt-NanoPi-R28S-aarch64_generic.apk .\SIA-OpenWrt-signing.pem.pub root@router-address:/tmp/
    ssh root@router-address
    ```
 
@@ -36,7 +38,7 @@ SIA 是面向桌面和路由器的订阅与分流管理工具。导入订阅后�
    mkdir -p /tmp/sia-keys
    cp /etc/apk/keys/* /tmp/sia-keys/
    cp /tmp/SIA-OpenWrt-signing.pem.pub /tmp/sia-keys/
-   apk --keys-dir /tmp/sia-keys add /tmp/SIA-0.1.21-OpenWrt-NanoPi-R28S-aarch64_generic.apk
+   apk --keys-dir /tmp/sia-keys add /tmp/SIA-0.1.22-OpenWrt-NanoPi-R28S-aarch64_generic.apk
    /etc/init.d/sia enable
    /etc/init.d/sia start
    /etc/init.d/rpcd restart
@@ -53,11 +55,12 @@ SIA 是面向桌面和路由器的订阅与分流管理工具。导入订阅后�
 2. 左键点击任务栏通知区域的 SIA 图标，在默认浏览器中打开管理页面并添加订阅。图标折叠时，先点击任务栏的「^」。
 3. 右键点击图标可开启或关闭代理。勾选「Windows 系统代理」后，跟随系统代理的应用会在 SIA 运行时使用它。独立配置代理的应用可填写 `127.0.0.1:17689`，支持 HTTP 和 SOCKS5。
 4. 关闭浏览器网页后，SIA 保持运行。右键点击「退出 SIA」可结束程序并恢复由 SIA 接管前的系统代理设置。
-5. 两种版本的订阅和规则都保存在当前用户的 `%APPDATA%\SIA`。安装版可从 Windows 的「已安装的应用」卸载。
+5. 右键点击托盘图标并勾选「开机自启」，SIA 会在当前用户登录 Windows 时启动托盘。
+6. 两种版本的订阅和规则都保存在当前用户的 `%APPDATA%\SIA`。安装版可从 Windows 的「已安装的应用」卸载。
 
 ### Android
 
-以下步骤适用于从源码构建的 Android 安装包。最低支持 Android 8.0（API 26），架构为 arm64-v8a。
+Android 安装包支持 Android 8.0（API 26）及以上版本的 arm64-v8a 设备。
 
 1. 安装 Android 专用 APK，打开 SIA 后导入订阅。
 2. 选节点并启动代理，按系统提示授权 VPN。已启动代理时也可用「连接 VPN」重新发起授权。
@@ -115,6 +118,8 @@ OpenWrt 和 Windows 默认显示「启停」。选择「运行」可看日常操
 在 x86-64 Ubuntu 24.04 或同版本 WSL 的项目目录内运行 `bash build/rebuild.sh openwrt`，或在准备好工具和核心后运行 `bash build/package.sh openwrt`。构建使用 `.build/` 缓存、Go 模块校验和固定发行文件校验值。签名材料默认存放于 `~/.local/share/sia/signing`，可通过 `SIA_SIGNING_DIR` 指定本地签名目录。
 
 准备好 Go、NSIS 和 Windows 核心资源后，运行 `bash build/package.sh windows`。运行 `python3 build/release.py --windows` 生成源码归档和 SHA-256 清单。
+
+准备好 Android SDK、NDK 和核心资源后，运行 `bash build/android.sh`。运行 `bash build/verify-release.sh --android` 检查 APK，运行 `python3 build/release.py --android` 生成 SHA-256 清单。
 
 发布构建可分别运行 `bash build/verify-openwrt.sh` 和 `bash build/verify-release.sh`。前者使用 OpenWrt SDK 的 apk-tools 验签、检查架构并解包核对文件；后者检查 Android 签名和 ARM64 ELF、Debian 架构、Windows 安装器内容，并运行 Linux 双核心回环回归。
 

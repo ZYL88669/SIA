@@ -12,6 +12,12 @@ export JAVA_HOME="$tools_dir/jdk"
 export PATH="$JAVA_HOME/bin:$tools_dir/debian/usr/bin:$PATH"
 export GOTOOLCHAIN=local
 
+version=$(sed -n 's/^const version = "\([0-9.]*\)".*$/\1/p' core/model.go)
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+IFS=. read -r major minor patch <<<"$version"
+version_code=$((major * 1000000 + minor * 1000 + patch))
+((minor < 1000 && patch < 1000 && version_code > 4 && version_code <= 2100000000))
+
 temp=$(mktemp -d)
 trap 'rm -r -- "$temp"' EXIT
 output="$root/.build/android"
@@ -47,6 +53,7 @@ cp -r .build/notices "$temp/assets/licenses"
 
 "$sdk/aapt2" compile --dir android/res -o "$temp/resources.zip"
 "$sdk/aapt2" link --manifest android/AndroidManifest.xml -I "$android_jar" \
+    --version-name "$version" --version-code "$version_code" \
     --java "$temp/generated" -A "$temp/assets" -o "$temp/raw.apk" "$temp/resources.zip"
 find android/src "$temp/generated" -name '*.java' -print0 \
     | xargs -0 javac -encoding UTF-8 -source 8 -target 8 -classpath "$android_jar" -d "$temp/classes"
@@ -66,7 +73,7 @@ if [[ ! -f "$signing/android.p12" ]]; then
         -storepass:file "$signing/android-password" -keyalg RSA -keysize 3072 -validity 10000 \
         -alias sia -dname 'CN=SIA Android'
 fi
-package="dist/SIA-0.1.3-Android-arm64-v8a.apk"
+package="dist/SIA-$version-Android-arm64-v8a.apk"
 "$sdk/apksigner" sign --v4-signing-enabled false --ks "$signing/android.p12" --ks-key-alias sia \
     --ks-pass "file:$signing/android-password" --out "$package" "$temp/aligned.apk"
 "$sdk/apksigner" verify --verbose --print-certs "$package"

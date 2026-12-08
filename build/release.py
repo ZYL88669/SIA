@@ -9,15 +9,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 DOWNLOADS = ROOT / ".build/downloads"
-VERSION = "0.1.3"
-PACKAGE_NAMES = (
-    f"SIA-{VERSION}-Windows-x64-Setup.exe",
-    f"SIA-{VERSION}-OpenWrt-NanoPi-R28S-aarch64_generic.apk",
-    f"SIA-{VERSION}-Android-arm64-v8a.apk",
-    f"SIA-{VERSION}-Linux-amd64.deb",
-    f"SIA-{VERSION}-Linux-arm64.deb",
-    "SIA-OpenWrt-signing.pem.pub",
-)
 
 
 def write_source(output: Path, include_references: bool) -> None:
@@ -52,29 +43,31 @@ def main() -> None:
     target = parser.add_mutually_exclusive_group()
     target.add_argument("--openwrt", action="store_true", help="Prepare the OpenWrt release and public source archive.")
     target.add_argument("--windows", action="store_true", help="Prepare the Windows release and public source archive.")
+    target.add_argument("--android", action="store_true", help="Prepare the Android release and public source archive.")
     options = parser.parse_args()
-    version = VERSION
-    packages = PACKAGE_NAMES
+    match = re.search(r'^const version = "(\d+\.\d+\.\d+)"$', (ROOT / "core/model.go").read_text(encoding="utf-8"), re.M)
+    if match is None:
+        raise SystemExit("Cannot read the SIA application version")
+    version = match[1]
+    windows = (f"SIA-{version}-Windows-x64-Setup.exe", f"SIA-{version}-Windows-x64-Portable.zip")
+    openwrt = (f"SIA-{version}-OpenWrt-NanoPi-R28S-aarch64_generic.apk", "SIA-OpenWrt-signing.pem.pub")
+    android = (f"SIA-{version}-Android-arm64-v8a.apk",)
+    packages = (*windows, *openwrt, *android, f"SIA-{version}-Linux-amd64.deb", f"SIA-{version}-Linux-arm64.deb")
     manifest = "SHA256SUMS.txt"
-    if options.openwrt or options.windows:
-        match = re.search(r'^const version = "(\d+\.\d+\.\d+)"$', (ROOT / "core/model.go").read_text(encoding="utf-8"), re.M)
-        if match is None:
-            raise SystemExit("Cannot read the SIA application version")
-        version = match[1]
-        if options.windows:
-            packages = (f"SIA-{version}-Windows-x64-Setup.exe", f"SIA-{version}-Windows-x64-Portable.zip")
-            manifest = f"SIA-{version}-Windows-SHA256SUMS.txt"
-        else:
-            packages = (f"SIA-{version}-OpenWrt-NanoPi-R28S-aarch64_generic.apk", "SIA-OpenWrt-signing.pem.pub")
-            manifest = f"SIA-{version}-OpenWrt-SHA256SUMS.txt"
+    if options.windows:
+        packages, manifest = windows, f"SIA-{version}-Windows-SHA256SUMS.txt"
+    elif options.openwrt:
+        packages, manifest = openwrt, f"SIA-{version}-OpenWrt-SHA256SUMS.txt"
+    elif options.android:
+        packages, manifest = android, f"SIA-{version}-Android-SHA256SUMS.txt"
     for package in packages:
         path = DIST / package
         if not path.is_file() or path.stat().st_size < 100:
             raise SystemExit(f"Missing or incomplete package {path.name}")
     source = f"SIA-{version}-Source.zip"
-    write_source(DIST / source, include_references=not (options.openwrt or options.windows))
+    write_source(DIST / source, include_references=not (options.openwrt or options.windows or options.android))
     outputs = (*packages, source)
-    if not options.windows:
+    if not (options.windows or options.android):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         if options.openwrt:
             instructions = f"SIA-{version}-OpenWrt-Install.md"

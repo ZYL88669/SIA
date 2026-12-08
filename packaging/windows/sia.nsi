@@ -68,6 +68,17 @@ Section "Uninstall"
     uninstall_wait:
     Sleep 750
     uninstall_files:
+    StrCpy $3 '"$INSTDIR\sia.exe" launch -background'
+    ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "SIA"
+    StrLen $1 $3
+    StrCpy $2 $0 $1
+    StrCmp $2 $3 0 uninstall_shortcut
+    StrCpy $2 $0 1 $1
+    StrCmp $2 "" uninstall_startup
+    StrCmp $2 " " uninstall_startup uninstall_shortcut
+    uninstall_startup:
+    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "SIA"
+    uninstall_shortcut:
     Delete "$SMPROGRAMS\SIA.lnk"
     Delete "$INSTDIR\sia.exe"
     Delete "$INSTDIR\Uninstall.exe"

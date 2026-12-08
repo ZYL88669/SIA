@@ -19,23 +19,24 @@ import (
 )
 
 const (
-	winClose          = 0x0010
-	winDestroy        = 0x0002
-	winCommand        = 0x0111
-	winContextMenu    = 0x007b
-	winLeftButtonUp   = 0x0202
-	winRightButtonUp  = 0x0205
-	winEndSession     = 0x0016
-	winQueryEnd       = 0x0011
-	winTrayCallback   = 0x8001
-	winOpenPanel      = 0x8002
-	winTraySelect     = 0x0400
-	winTrayKeySelect  = 0x0401
-	trayOpenCommand   = 101
-	trayStartCommand  = 102
-	trayStopCommand   = 103
-	traySystemCommand = 104
-	trayExitCommand   = 105
+	winClose           = 0x0010
+	winDestroy         = 0x0002
+	winCommand         = 0x0111
+	winContextMenu     = 0x007b
+	winLeftButtonUp    = 0x0202
+	winRightButtonUp   = 0x0205
+	winEndSession      = 0x0016
+	winQueryEnd        = 0x0011
+	winTrayCallback    = 0x8001
+	winOpenPanel       = 0x8002
+	winTraySelect      = 0x0400
+	winTrayKeySelect   = 0x0401
+	trayOpenCommand    = 101
+	trayStartCommand   = 102
+	trayStopCommand    = 103
+	traySystemCommand  = 104
+	trayExitCommand    = 105
+	trayStartupCommand = 106
 )
 
 var (
@@ -87,6 +88,7 @@ type trayIconData struct {
 
 type windowsTray struct {
 	panel        panelInstance
+	startup      string
 	context      context.Context
 	window, icon uintptr
 	version4     bool
@@ -122,6 +124,9 @@ func runWindowsTray(opt options) error {
 	}
 	defer windows.CloseHandle(windows.Handle(handle))
 	if errors.Is(failure, windows.ERROR_ALREADY_EXISTS) {
+		if opt.background {
+			return nil
+		}
 		for range 80 {
 			if window := findTrayWindow(class); window != 0 {
 				if sent, _, _ := trayPostMessage.Call(window, winOpenPanel, 0, 0); sent != 0 {
@@ -151,7 +156,7 @@ func runWindowsTray(opt options) error {
 		return serverError
 	case panel = <-ready:
 	}
-	tray := &windowsTray{panel: panel, context: ctx}
+	tray := &windowsTray{panel: panel, startup: trayStartupLine(opt.startupArgs), context: ctx}
 	err = tray.run(class, opt.assets, exited)
 	cancel()
 	<-exited
@@ -395,6 +400,12 @@ func (t *windowsTray) showMenu(anchor uintptr) {
 		systemFlags |= 8 // MF_CHECKED
 	}
 	add(traySystemCommand, "Windows 系统代理", systemFlags)
+	startup, startupErr := readTrayStartup(t.startup)
+	startupFlags := disabled(startupErr == nil)
+	if startup {
+		startupFlags |= 8 // MF_CHECKED
+	}
+	add(trayStartupCommand, "开机自启", startupFlags)
 	appendItem.Call(menu, 0x800, 0, 0)
 	add(trayExitCommand, "退出 SIA", 0)
 	position := trayPoint{X: int32(int16(anchor)), Y: int32(int16(anchor >> 16))}
@@ -416,6 +427,11 @@ func (t *windowsTray) menuCommand(command uint16) {
 		return
 	case trayExitCommand:
 		trayUser32.NewProc("DestroyWindow").Call(t.window)
+		return
+	case trayStartupCommand:
+		if err := changeTrayStartup(t.startup); err != nil {
+			showTrayError(t.window, "无法保存开机自启设置，请检查 Windows 启动项权限")
+		}
 		return
 	case trayStartCommand:
 		action = "start"

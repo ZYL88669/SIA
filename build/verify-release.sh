@@ -11,7 +11,9 @@ export PATH="$JAVA_HOME/bin:$PATH"
 scratch=$(mktemp -d)
 trap 'rm -r -- "$scratch"' EXIT
 
-android="dist/SIA-0.1.3-Android-arm64-v8a.apk"
+version=$(sed -n 's/^const version = "\([0-9.]*\)".*$/\1/p' core/model.go)
+test -n "$version"
+android="dist/SIA-$version-Android-arm64-v8a.apk"
 "$sdk/apksigner" verify --verbose "$android" | grep -E 'Verifies|v[23] scheme'
 "$sdk/zipalign" -c -P 16 4 "$android"
 "$sdk/aapt2" dump badging "$android" | grep -E 'package:|minSdkVersion:|native-code:'
@@ -21,9 +23,10 @@ for file in "$scratch"/android/lib/arm64-v8a/*.so; do
     readelf -h "$file" | grep -q 'Machine:.*AArch64'
     test "$(readelf -lW "$file" | awk '/ LOAD / { print $NF }' | sort -u)" = 0x4000
 done
+if [[ "${1:-}" == --android ]]; then exit 0; fi
 
 for arch in amd64 arm64; do
-    package="dist/SIA-0.1.3-Linux-$arch.deb"
+    package="dist/SIA-$version-Linux-$arch.deb"
     test "$(dpkg-deb -f "$package" Architecture)" = "$arch"
     dpkg-deb -x "$package" "$scratch/linux-$arch"
     test -x "$scratch/linux-$arch/usr/bin/sia"
@@ -33,7 +36,7 @@ done
 python3 build/verify.py "$scratch/linux-amd64/usr/bin/sia" "$scratch/linux-amd64/usr/lib/sia"
 
 mkdir "$scratch/windows"
-"$seven_zip" t "dist/SIA-0.1.3-Windows-x64-Setup.exe"
-"$seven_zip" x -aoa -y -o"$scratch/windows" "dist/SIA-0.1.3-Windows-x64-Setup.exe"
+"$seven_zip" t "dist/SIA-$version-Windows-x64-Setup.exe"
+"$seven_zip" x -aoa -y -o"$scratch/windows" "dist/SIA-$version-Windows-x64-Setup.exe"
 cmp "$scratch/windows/sia.exe" .build/release/sia-windows-x64.exe
 file "$scratch/windows/sia.exe"
