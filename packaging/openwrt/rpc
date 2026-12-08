@@ -1,0 +1,23 @@
+#!/bin/sh
+case "$1:$2" in
+    list:)
+        printf '%s\n' '{"status":{},"change":{"body":{}},"delay":{"id":"string"},"telemetry":{},"batch":{"id":"string","after":"string"},"core_updates":{}}'
+        ;;
+    call:status)
+        printf '%s\n' '{"method":"status"}' | /usr/bin/sia rpc -platform openwrt -state /etc/sia
+        ;;
+    call:telemetry)
+        printf '%s\n' '{"method":"telemetry"}' | /usr/bin/sia rpc -platform openwrt -state /etc/sia
+        ;;
+    call:core_updates)
+        printf '%s\n' '{"method":"core_updates"}' | /usr/bin/sia rpc -platform openwrt -state /etc/sia
+        ;;
+    call:change|call:delay|call:batch)
+        {
+            printf '{"method":"%s","body":' "$2"
+            cat
+            printf '}\n'
+        } | /usr/bin/sia rpc -platform openwrt -state /etc/sia
+        ;;
+    *) exit 1 ;;
+esac

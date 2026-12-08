@@ -1,0 +1,2789 @@
+{
+  "base_count": 312,
+  "additional_count": 144,
+  "source": {
+    "repository": "https://github.com/v2fly/domain-list-community",
+    "revision": "9841dd80a8f23c0281e7c8f1d568037694b3b40c",
+    "files": {
+      "gitee": "DIRECT",
+      "deepseek": "DIRECT",
+      "doubao": "DIRECT",
+      "bilibili": "DIRECT",
+      "openai": "AI 服务",
+      "anthropic": "AI 服务",
+      "perplexity": "AI 服务",
+      "xai": "AI 服务",
+      "groq": "AI 服务",
+      "huggingface": "AI 服务",
+      "cursor": "AI 服务",
+      "windsurf": "AI 服务",
+      "github": "常用国外网站",
+      "gitlab": "常用国外网站",
+      "docker": "常用国外网站",
+      "npmjs": "常用国外网站",
+      "rust": "常用国外网站",
+      "vercel": "常用国外网站",
+      "netlify": "常用国外网站",
+      "digitalocean": "常用国外网站",
+      "wikimedia": "常用国外网站",
+      "protonmail": "常用国外网站",
+      "google": "谷歌服务",
+      "discord": "社交媒体",
+      "reddit": "社交媒体",
+      "bluesky": "社交媒体",
+      "signal": "社交媒体",
+      "threads": "社交媒体",
+      "telegram": "Telegram",
+      "twitch": "流媒体",
+      "spotify": "流媒体",
+      "netflix": "流媒体",
+      "hulu": "流媒体",
+      "hbo": "流媒体",
+      "steam": "游戏平台",
+      "gog": "游戏平台",
+      "epicgames": "游戏平台",
+      "nintendo": "游戏平台",
+      "playstation": "游戏平台",
+      "xbox": "游戏平台",
+      "microsoft": "微软服务"
+    }
+  },
+  "rules": [
+    {
+      "type": "domain_suffix",
+      "value": "lceda.cn",
+      "label": "自定义",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tmini.net",
+      "label": "自定义",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "api.tmini.net",
+      "label": "自定义",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "openai.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ai.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "chatgpt.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "oaistatic.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "oaiusercontent.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "claude.ai",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "anthropic.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bard.google.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gemini.google.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "perplexity.ai",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "poe.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "you.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "character.ai",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "midjourney.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "suno.ai",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "udio.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "copilot.microsoft.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "deepmind.com",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "openai",
+      "label": "AI 服务",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "netflix.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "netflix.net",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nflximg.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nflximg.net",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nflxvideo.net",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nflxso.net",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nflxext.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "disney.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "disneyplus.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "disney-plus.net",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "disneystreaming.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "dssott.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "youtube.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "youtubei.googleapis.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "youtu.be",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "yt.be",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ytimg.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "googlevideo.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "spotify.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "spotifycdn.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "scdn.co",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tiktok.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tiktokcdn.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tiktokv.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "musical.ly",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "twitch.tv",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ttvnw.net",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "jtvnw.net",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "hbo.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "hbomax.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "primevideo.com",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "aiv-cdn.net",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "netflix",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "disneyplus",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "youtube",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "tiktok",
+      "label": "流媒体",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "telegra.ph",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "telegram.org",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "telegram.me",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "t.me",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tdesktop.com",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "telesco.pe",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "91.108.4.0/22",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "91.108.8.0/21",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "91.108.16.0/22",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "91.108.56.0/22",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "149.154.160.0/20",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "2001:67c:4e8::/48",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "2001:b28:f23d::/48",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "2001:b28:f23f::/48",
+      "label": "Telegram",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "twitter.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "x.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "twimg.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "t.co",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "instagram.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cdninstagram.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "facebook.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "fb.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "fb.me",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "fbcdn.net",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "facebook.net",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "whatsapp.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "whatsapp.net",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "discord.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "discord.gg",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "discordapp.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "discordapp.net",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "reddit.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "redd.it",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "redditmedia.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "line-apps.com",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "line.me",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "line-scdn.net",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "twitter",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "instagram",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "facebook",
+      "label": "社交媒体",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "services.googleapis.cn",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "xn--ngstr-lra8j.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ggpht.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gstatic.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gvt0.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gmodules.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gravatar.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "golang.org",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "goo.gl",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "g.co",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "firebaseio.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "appspot.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "android.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "googleapis.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gmail.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "google.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "googleusercontent.com",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "google",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "gmail",
+      "label": "谷歌服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "microsoft.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "microsoftonline.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "office.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "office365.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "windows.net",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "live.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "live.net",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "outlook.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "hotmail.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bing.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "onedrive.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "onenote.com",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "officecdn",
+      "label": "微软服务",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "steampowered.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "steamcommunity.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "steamcontent.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "steamstatic.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "epicgames.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "unrealengine.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "playstation.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "playstation.net",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "playstationnetwork.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nintendo.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nintendo.net",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "battle.net",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "blizzard.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "riotgames.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "leagueoflegends.com",
+      "label": "游戏平台",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "github.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "github.io",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "githubusercontent.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "githubassets.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "stackoverflow.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "stackexchange.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikipedia.org",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikimedia.org",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikiwand.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "medium.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nytimes.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nyt.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wsj.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bloomberg.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bbc.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bbc.co.uk",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "amazon.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "amazonaws.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cloudfront.net",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "docker.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "docker.io",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "npmjs.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "npmjs.org",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "v2ex.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "imgur.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "flickr.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "vimeo.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wordpress.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wp.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "blogspot.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "dropbox.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "mega.nz",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "linkedin.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "pinterest.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tumblr.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "archive.org",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cloudflare.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "pixiv.net",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "dmm.com",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "amazon",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "dropbox",
+      "label": "常用国外网站",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "1.1.1.1/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "8.8.8.8/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "120.232.181.162/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "120.241.147.226/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "120.253.253.226/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "120.253.255.162/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "120.253.255.34/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "120.253.255.98/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "180.163.150.162/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "180.163.150.34/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "180.163.151.162/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "180.163.151.34/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "203.208.39.0/24",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "203.208.40.0/24",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "203.208.41.0/24",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "203.208.43.0/24",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "203.208.50.0/24",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "220.181.174.162/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "220.181.174.226/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "220.181.174.34/32",
+      "label": "Google 中国服务",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "apple.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "icloud.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "icloud-content.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "mzstatic.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "me.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "aaplimg.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cdn20.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cdn-apple.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "akadns.net",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "akamaiedge.net",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "edgekey.net",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "apple-cloudkit.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "apple-mapkit.com",
+      "label": "苹果服务",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "taobao.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tmall.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "jd.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "suning.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "360buyimg.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "meituan.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "meituan.net",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "dianping.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ele.me",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ctrip.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bilibili.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bilivideo.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "hdslb.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "biliapi.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "biliapi.net",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "iqiyi.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "qiyipic.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "youku.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ykimg.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tudou.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "qq.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "weibo.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "sinaimg.cn",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "douban.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "doubanio.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "zhihu.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "zhimg.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "sogou.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "sogoucdn.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "163.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "126.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "126.net",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "127.net",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ifeng.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ifengimg.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "sohu.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "36kr.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "csdn.net",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "jianshu.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "oschina.net",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "segmentfault.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "netease.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ximalaya.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "xmcdn.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "xiami.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "xiami.net",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "douyin.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bytedance.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "toutiao.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "snssdk.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "amemv.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ixigua.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "pstatp.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "amap.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "autonavi.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tencent.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tenpay.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "qcloud.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "qiniu.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "qiniucdn.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "mi.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "miui.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "miwifi.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "smzdm.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ruguoapp.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "sspai.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "acfun.tv",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cnbeta.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cnbetacdn.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "speedtest.net",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "weather.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gtimg.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bdstatic.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bdimg.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "tianyancha.com",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "alicdn",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "alipay",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "taobao",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_keyword",
+      "value": "baidu",
+      "label": "国内常用网站",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "local",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "lan",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "127.0.0.0/8",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "10.0.0.0/8",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "172.16.0.0/12",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "192.168.0.0/16",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "100.64.0.0/10",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "169.254.0.0/16",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "17.0.0.0/8",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "224.0.0.0/4",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "::1/128",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "fc00::/7",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "ip_cidr",
+      "value": "fe80::/10",
+      "label": "LAN",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cn",
+      "label": ".cn 域名",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gitee.com",
+      "label": "公开规则",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gitee.io",
+      "label": "公开规则",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "giteeusercontent.com",
+      "label": "公开规则",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "deepseek.com",
+      "label": "公开规则",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "deepseeksvc.com",
+      "label": "公开规则",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "doubao.com",
+      "label": "公开规则",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bilibili.tv",
+      "label": "公开规则",
+      "outbound": "DIRECT"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "chat.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "oaistatsig.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ant.dev",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "anthropic.team",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "clau.de",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "claude.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "claudeusercontent.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "perplexity.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "pplx.ai",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain",
+      "value": "pplx-res.cloudinary.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "grok.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "grokipedia.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "x.ai",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "groq.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "hf.co",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "hf.space",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "huggingface.co",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cursor-cdn.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cursor.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cursor.sh",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cursorapi.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "cursorvm.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "codeium.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "codeiumdata.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "windsurf.build",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "windsurf.com",
+      "label": "公开规则",
+      "outbound": "AI 服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "dependabot.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gh.io",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ghcr.io",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ghe.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "git.io",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "github.ai",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "github.blog",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "github.dev",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gitlab.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gitlab.io",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gitlab.net",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gitlab-static.net",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "compose-spec.io",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "dockerstatic.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "npm.community",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "rust-lang.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "rustup.rs",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "crates.io",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ai-sdk.dev",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nextjs.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "turborepo.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "vercel-dns.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "vercel.app",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "vercel.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "netlify.app",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "netlify.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "netlifydns.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "netlifystatus.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "netlifyusercontent.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "digitalocean.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "digitalocean-ui.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "do.co",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ondigitalocean.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "mediawiki.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikibooks.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikidata.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikimediafoundation.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikinews.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikiquote.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikisource.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikiversity.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wikivoyage.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "wiktionary.org",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "pm.me",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "proton.me",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "protonmail.ch",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "protonmail.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "protonstatus.com",
+      "label": "公开规则",
+      "outbound": "常用国外网站"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "chrome.com",
+      "label": "公开规则",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "chromium.org",
+      "label": "公开规则",
+      "outbound": "谷歌服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "dis.gd",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "discord.dev",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "discord.media",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "discordstatus.com",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "discordcdn.com",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "reddithelp.com",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "redditmail.com",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "redditstatic.com",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bsky.app",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bsky.network",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "bsky.social",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "signal.art",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "signal.group",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "signal.link",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "signal.me",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "signal.tube",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "signal.org",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "threads.com",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "threads.net",
+      "label": "公开规则",
+      "outbound": "社交媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "graph.org",
+      "label": "公开规则",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "telegram.dog",
+      "label": "公开规则",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "telegram.space",
+      "label": "公开规则",
+      "outbound": "Telegram"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "ext-twitch.tv",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "live-video.net",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "twitchcdn.net",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "twitchsvc.net",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "pscdn.co",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "spoti.fi",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "spotifycharts.com",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "spotifycodes.com",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nflxsearch.net",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "hulu.com",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "huluim.com",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "hulustream.com",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "hbomaxcdn.com",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "max.com",
+      "label": "公开规则",
+      "outbound": "流媒体"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "steam.tv",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "steam-api.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "steamgames.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "steamserver.net",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gog.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gog-services.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gog-statics.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gogalaxy.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "easy.ac",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "easyanticheat.net",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "epicgames.dev",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nintendo.co.jp",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "nintendoswitch.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "sonyentertainmentnetwork.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "gamepass.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "xbox.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "xboxlive.com",
+      "label": "公开规则",
+      "outbound": "游戏平台"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "microsoft365.com",
+      "label": "公开规则",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "microsoftonline-p.com",
+      "label": "公开规则",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "msftauth.net",
+      "label": "公开规则",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "msftauthimages.net",
+      "label": "公开规则",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "office.net",
+      "label": "公开规则",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "sharepoint.com",
+      "label": "公开规则",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "sharepointonline.com",
+      "label": "公开规则",
+      "outbound": "微软服务"
+    },
+    {
+      "type": "domain_suffix",
+      "value": "windowsupdate.com",
+      "label": "公开规则",
+      "outbound": "微软服务"
+    }
+  ]
+}

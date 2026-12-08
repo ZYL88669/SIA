@@ -1,0 +1,107 @@
+[
+  {
+    "name": "go-linux.tar.gz",
+    "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+    "digest": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
+  },
+  {
+    "name": "jdk17.tar.gz",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+    "digest": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4"
+  },
+  {
+    "name": "android-platform35.zip",
+    "url": "https://dl.google.com/android/repository/platform-35_r02.zip",
+    "digest": "0bb560a90a7a2cbd0dd8348224d518b638fe7949"
+  },
+  {
+    "name": "android-build35.zip",
+    "url": "https://dl.google.com/android/repository/build-tools_r35_linux.zip",
+    "digest": "2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc"
+  },
+  {
+    "name": "android-ndk.zip",
+    "url": "https://dl.google.com/android/repository/android-ndk-r27d-linux.zip",
+    "digest": "22105e410cf29afcf163760cc95522b9fb981121"
+  },
+  {
+    "name": "openwrt-sdk.tar.zst",
+    "url": "https://downloads.openwrt.org/releases/25.12.5/targets/rockchip/armv8/openwrt-sdk-25.12.5-rockchip-armv8_gcc-14.3.0_musl.Linux-x86_64.tar.zst",
+    "digest": "59194a023968398af64bfa7d8bc3eac322641f6dc9cdbade28a4d9dd41866eba"
+  },
+  {
+    "name": "mihomo-win.zip",
+    "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-windows-amd64-v1-v1.19.34.zip",
+    "digest": "703e325bfeee582f874b06d054eaae55ab7c194645d1835411685aafa85da5ea"
+  },
+  {
+    "name": "mihomo-x64.gz",
+    "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-v1-v1.19.34.gz",
+    "digest": "0c07340a01408d033dda4088ea2a4c1e4d82aeed7b2f84f7c046e93b6ff3290c"
+  },
+  {
+    "name": "mihomo-arm64.gz",
+    "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-arm64-v1.19.34.gz",
+    "digest": "daaf78a6240a282cdfd75bcbf98fe321f6bd52765cc29e79f344191198f0b50f"
+  },
+  {
+    "name": "mihomo-android.gz",
+    "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-android-arm64-v8-v1.19.34.gz",
+    "digest": "48a71fc6a68e2909587176e0ab7185d8f2fac298fa96ccdacf30ea86ab2359b5"
+  },
+  {
+    "name": "sing-win.zip",
+    "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-windows-amd64.zip",
+    "digest": "2d92eebbfe43cba7830eabac506309a97bf7ba6b2e8ba54543dc49baf3fb84f6"
+  },
+  {
+    "name": "sing-x64.tar.gz",
+    "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-linux-amd64.tar.gz",
+    "digest": "6e8f1df4be5a483351e55a2e6ab24e21b7a2c804d2d787a7899c7a969ee9f9b7"
+  },
+  {
+    "name": "sing-arm64.tar.gz",
+    "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-linux-arm64.tar.gz",
+    "digest": "26f6c5b2d0b5aa6d7397e55dfe594bdcd4cdb2a40e196bbe01c2acacd111fd70"
+  },
+  {
+    "name": "sing-android.tar.gz",
+    "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-android-arm64.tar.gz",
+    "digest": "47d84ce9f844539fba50d7a7c2560dc3dd32b6ef917aff11e03e62a82f31ffeb"
+  },
+  {
+    "name": "cn-domains.list",
+    "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c553b50afc57bf5f5acac6d4ac5005bd01d8f506/geo/geosite/cn.list",
+    "digest": ""
+  },
+  {
+    "name": "cn-ips.list",
+    "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c553b50afc57bf5f5acac6d4ac5005bd01d8f506/geo/geoip/cn.list",
+    "digest": ""
+  },
+  {
+    "name": "mihomo-source.tar.gz",
+    "url": "https://codeload.github.com/MetaCubeX/mihomo/tar.gz/refs/tags/v1.19.34",
+    "digest": ""
+  },
+  {
+    "name": "sing-box-source.tar.gz",
+    "url": "https://codeload.github.com/SagerNet/sing-box/tar.gz/refs/tags/v1.14.8",
+    "digest": ""
+  },
+  {
+    "name": "passwall2-source.tar.gz",
+    "url": "https://codeload.github.com/Openwrt-Passwall/openwrt-passwall2/tar.gz/07d5968bea8a984a79bb744b8d1540ce3bfafbc1",
+    "digest": ""
+  },
+  {
+    "name": "openclash-source.tar.gz",
+    "url": "https://codeload.github.com/vernesong/OpenClash/tar.gz/e553e82e01c697aefbe1555261a503f425e00ccd",
+    "digest": ""
+  },
+  {
+    "name": "sing-musl.tar.gz",
+    "url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.8/sing-box-1.14.8-linux-arm64-musl.tar.gz",
+    "digest": "c46e33b267e1614f616880dd2d6c602a1f5d6f88654a3ef25ae4ee69ad9ec19e"
+  }
+]

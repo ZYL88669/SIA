@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SIA
+Comment=订阅与代理连接管理
+Exec=sia launch
+Icon=preferences-system-network
+Terminal=false
+Categories=Network;

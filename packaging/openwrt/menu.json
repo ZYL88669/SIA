@@ -1,0 +1,8 @@
+{
+  "admin/services/sia": {
+    "title": "SIA",
+    "order": 72,
+    "action": {"type": "view", "path": "sia/@SIA_VIEW_REVISION@/dashboard"},
+    "depends": {"acl": ["luci-app-sia"]}
+  }
+}

@@ -1,0 +1,92 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import re
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+DOWNLOADS = ROOT / ".build/downloads"
+VERSION = "0.1.3"
+PACKAGE_NAMES = (
+    f"SIA-{VERSION}-Windows-x64-Setup.exe",
+    f"SIA-{VERSION}-OpenWrt-NanoPi-R28S-aarch64_generic.apk",
+    f"SIA-{VERSION}-Android-arm64-v8a.apk",
+    f"SIA-{VERSION}-Linux-amd64.deb",
+    f"SIA-{VERSION}-Linux-arm64.deb",
+    "SIA-OpenWrt-signing.pem.pub",
+)
+
+
+def write_source(output: Path, include_references: bool) -> None:
+    directories = ("android", "build", "core", "docs", "packaging", "web")
+    if include_references:
+        directories += ("references/hev-socks5-tunnel",)
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        for name in (".gitattributes", ".gitignore", "go.mod", "go.sum", "assets.go", "LICENSE", "README.md", "THIRD-PARTY.md"):
+            archive.write(ROOT / name, "SIA/" + name)
+        for directory in directories:
+            for path in sorted((ROOT / directory).rglob("*")):
+                relative = path.relative_to(ROOT)
+                if not path.is_file() or path.is_symlink() or any(
+                    part in (".git", ".build", "__pycache__", ".local-signing") for part in relative.parts
+                ):
+                    continue
+                if path.name in ("profile.json", "session.key") or path.name.endswith(
+                    (".local.json", ".pem", ".key", ".conf", ".log", ".pyc")
+                ):
+                    continue
+                archive.write(path, str(Path("SIA") / relative).replace("\\", "/"))
+        if include_references:
+            for name in ("mihomo-source", "sing-box-source", "passwall2-source", "openclash-source"):
+                filename = name + ".tar.gz"
+                archive.write(DOWNLOADS / filename, "SIA/sources/" + filename)
+            for filename in ("cn-domains.list", "cn-ips.list"):
+                archive.write(DOWNLOADS / filename, "SIA/sources/" + filename)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Collect SIA release files and SHA-256 hashes.")
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--openwrt", action="store_true", help="Prepare the OpenWrt release and public source archive.")
+    target.add_argument("--windows", action="store_true", help="Prepare the Windows release and public source archive.")
+    options = parser.parse_args()
+    version = VERSION
+    packages = PACKAGE_NAMES
+    manifest = "SHA256SUMS.txt"
+    if options.openwrt or options.windows:
+        match = re.search(r'^const version = "(\d+\.\d+\.\d+)"$', (ROOT / "core/model.go").read_text(encoding="utf-8"), re.M)
+        if match is None:
+            raise SystemExit("Cannot read the SIA application version")
+        version = match[1]
+        if options.windows:
+            packages = (f"SIA-{version}-Windows-x64-Setup.exe", f"SIA-{version}-Windows-x64-Portable.zip")
+            manifest = f"SIA-{version}-Windows-SHA256SUMS.txt"
+        else:
+            packages = (f"SIA-{version}-OpenWrt-NanoPi-R28S-aarch64_generic.apk", "SIA-OpenWrt-signing.pem.pub")
+            manifest = f"SIA-{version}-OpenWrt-SHA256SUMS.txt"
+    for package in packages:
+        path = DIST / package
+        if not path.is_file() or path.stat().st_size < 100:
+            raise SystemExit(f"Missing or incomplete package {path.name}")
+    source = f"SIA-{version}-Source.zip"
+    write_source(DIST / source, include_references=not (options.openwrt or options.windows))
+    outputs = (*packages, source)
+    if not options.windows:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = readme.replace("](docs/", "](../docs/").replace("](THIRD-PARTY.md)", "](../THIRD-PARTY.md)")
+        (DIST / "安装说明.md").write_text(readme, encoding="utf-8")
+        outputs += ("安装说明.md",)
+    records = []
+    for name in sorted(outputs):
+        with (DIST / name).open("rb") as handle:
+            digest = hashlib.file_digest(handle, "sha256").hexdigest()
+        records.append(f"{digest}  {name}")
+    (DIST / manifest).write_text("\n".join(records) + "\n", encoding="utf-8")
+    print(f"Release {version}: {len(records)} files hashed")
+
+
+if __name__ == "__main__":
+    main()

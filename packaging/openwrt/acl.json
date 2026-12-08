@@ -1,0 +1,7 @@
+{
+  "luci-app-sia": {
+    "description": "SIA 连接管理",
+    "read": {"ubus": {"sia": ["status", "delay", "telemetry", "batch", "core_updates"]}},
+    "write": {"ubus": {"sia": ["change"]}}
+  }
+}

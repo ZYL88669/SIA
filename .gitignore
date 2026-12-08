@@ -1,0 +1,15 @@
+.build/
+.taste-skill/
+.local-signing/
+dist/
+preview/
+references/
+__pycache__/
+profile.json
+session.key
+*.pem
+*.local.json
+/rules/
+/.env*
+*.key
+*.log
