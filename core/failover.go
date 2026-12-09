@@ -247,7 +247,7 @@ func (state *failoverRuntimeState) reset(cycle failoverCycle) {
 func (s *supervisor) failoverCycle() (failoverCycle, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if !supportsFullDashboard(s.files.platform) || !s.runningLocked() || !s.coreReady ||
+	if !supportsNodeControls(s.files.platform) || !s.runningLocked() || !s.coreReady ||
 		s.profile.Mode == "direct" || !s.profile.Failover.Enabled {
 		return failoverCycle{}, false
 	}
@@ -265,7 +265,7 @@ func (s *supervisor) failoverCycle() (failoverCycle, bool) {
 func (s *supervisor) failoverCycleCurrent(cycle failoverCycle) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return supportsFullDashboard(s.files.platform) && s.runningLocked() && s.coreReady &&
+	return supportsNodeControls(s.files.platform) && s.runningLocked() && s.coreReady &&
 		s.profile.Mode != "direct" && s.profile.Failover.Enabled &&
 		s.coreGeneration == cycle.generation && s.failoverRevision == cycle.revision &&
 		s.profile.mainNodeID() == cycle.current
@@ -383,7 +383,7 @@ func (s *supervisor) recordPeriodicRun(selected string) {
 
 func (s *supervisor) periodicStatus() periodicTestView {
 	view := periodicTestView{
-		Enabled: supportsFullDashboard(s.files.platform) && s.profile.periodicEffective(),
+		Enabled: supportsNodeControls(s.files.platform) && s.profile.periodicEffective(),
 		Minutes: s.profile.Periodic.Minutes,
 	}
 	if s.periodicLastSelected != "" {
@@ -481,7 +481,7 @@ func (s *supervisor) logNoFailoverCandidate(state *failoverRuntimeState) {
 func (s *supervisor) switchFailoverCandidate(parent context.Context, cycle failoverCycle, candidate string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if !supportsFullDashboard(s.files.platform) || !s.runningLocked() || !s.coreReady ||
+	if !supportsNodeControls(s.files.platform) || !s.runningLocked() || !s.coreReady ||
 		s.profile.Mode == "direct" || !s.profile.Failover.Enabled ||
 		s.coreGeneration != cycle.generation || s.failoverRevision != cycle.revision ||
 		s.profile.mainNodeID() != cycle.current {

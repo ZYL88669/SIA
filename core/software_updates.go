@@ -21,14 +21,22 @@ var openWrtReleaseKey []byte
 var openWrtUpdateScript []byte
 
 func fetchSIARelease(ctx context.Context, platform, reference string, proxyAvailable bool) (coreRelease, error) {
-	info, err := fetchGitHubRelease(ctx, siaReleaseRepo, reference, proxyAvailable)
+	info, err := fetchSIAReleaseInfo(ctx, reference, proxyAvailable)
 	if err != nil {
 		return coreRelease{}, err
 	}
-	if !stableCoreTag.MatchString(info.Tag) || (reference != "latest" && reference != "tags/"+info.Tag) {
-		return coreRelease{}, errors.New("SIA 发布版本无效")
-	}
 	return selectSIARelease(info, platform)
+}
+
+func fetchSIAReleaseInfo(ctx context.Context, reference string, proxyAvailable bool) (githubCoreRelease, error) {
+	info, err := fetchGitHubRelease(ctx, siaReleaseRepo, reference, proxyAvailable)
+	if err != nil {
+		return githubCoreRelease{}, err
+	}
+	if !stableCoreTag.MatchString(info.Tag) || (reference != "latest" && reference != "tags/"+info.Tag) {
+		return githubCoreRelease{}, errors.New("SIA 发布版本无效")
+	}
+	return info, nil
 }
 
 func selectSIARelease(info githubCoreRelease, platform string) (coreRelease, error) {
@@ -41,6 +49,8 @@ func selectSIARelease(info githubCoreRelease, platform string) (coreRelease, err
 		name += "-Windows-x64-Setup.exe"
 	case "openwrt":
 		name += "-OpenWrt-NanoPi-R28S-aarch64_generic.apk"
+	case "android":
+		name += androidAPKSuffix + ".apk"
 	default:
 		return coreRelease{}, errors.New("当前设备没有对应的 SIA 安装包")
 	}
@@ -89,7 +99,7 @@ func (s *supervisor) refreshSoftwareUpdateLocked() {
 	}
 }
 
-func (s *supervisor) updateSIA(release coreRelease, proxyAvailable bool) {
+func (s *supervisor) updateSIA(item string, release coreRelease, proxyAvailable bool) {
 	state := &s.coreUpdates
 	defer state.work.Done()
 	ctx, cancel := context.WithTimeout(state.context, 5*time.Minute)
@@ -99,8 +109,12 @@ func (s *supervisor) updateSIA(release coreRelease, proxyAvailable bool) {
 	defer s.mu.Unlock()
 	state.phase, state.engine, state.failed = "", "", err != nil
 	if err != nil {
-		state.errors[siaUpdateItem] = err.Error()
+		state.errors[item] = err.Error()
 		s.note("SIA 更新失败 · " + safeFailureMessage(err))
+		return
+	}
+	if s.files.platform == "android" {
+		s.note("Android 更新包已下载")
 		return
 	}
 	state.softwareNotice = "已打开安装程序"
@@ -112,6 +126,9 @@ func (s *supervisor) updateSIA(release coreRelease, proxyAvailable bool) {
 
 func (s *supervisor) prepareSIAUpdate(ctx context.Context, release coreRelease, proxyAvailable bool) error {
 	root := softwareUpdateRoot(s.files.state)
+	if s.files.platform == "android" && cachedAndroidPackage(s.files.state, release) != "" {
+		return nil
+	}
 	if err := os.MkdirAll(root, 0700); err != nil {
 		return errors.New("无法创建 SIA 更新目录，请检查存储空间")
 	}
@@ -133,6 +150,14 @@ func (s *supervisor) prepareSIAUpdate(ctx context.Context, release coreRelease, 
 		return errors.New("SIA 更新已中断")
 	}
 
+	if s.files.platform == "android" {
+		name := androidPackageName(release)
+		if name == "" || os.Rename(packagePath, filepath.Join(root, name)) != nil {
+			return errors.New("无法保存 Android 安装包")
+		}
+		pruneAndroidUpdateCache(s.files.state, name)
+		return nil
+	}
 	if s.files.platform == "windows" {
 		application, err := os.Executable()
 		if err != nil {

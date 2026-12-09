@@ -108,6 +108,10 @@
       return state?.platform === "openwrt" || state?.platform === "windows";
     }
 
+    function nodeControls() {
+      return fullDashboard() || state?.platform === "android";
+    }
+
     function modeInfo() {
       return modes[state?.mode] || { label: "未知", title: "未知模式" };
     }
@@ -342,7 +346,7 @@
         return `<div class="switch-card static-card">
           <span class="endpoint-port" aria-hidden="true">${icons.phone}</span>
           <span class="switch-copy"><strong>Android VPN</strong>
-            <small>${escape(androidVpnState())}</small></span>
+            <small data-vpn-status>${escape(androidVpnState())}</small></span>
           ${state.running ? button("连接 VPN", "vpn", "", "quiet") : ""}
         </div>`;
       }
@@ -487,10 +491,13 @@
         notice.textContent = value?.notice || "";
         notice.hidden = !notice.textContent;
         const action = row.querySelector("[data-action='core-update']");
+        const installReady = Boolean(android?.installUpdate && current?.android_package &&
+          engine !== "geo" && value?.can_update);
+        action.dataset.install = String(installReady);
         if (current?.engine === engine && current.phase) {
           action.textContent = current.phase === "applying" ? "正在应用…" : "正在下载…";
         } else {
-          action.textContent = value?.latest && !value.can_update ? "已是最新" : "更新";
+          action.textContent = installReady ? "安装" : value?.latest && !value.can_update ? "已是最新" : "更新";
         }
         action.disabled = working || !value?.can_update;
       }
@@ -758,7 +765,7 @@
     }
 
     function batchRunning() {
-      return Boolean(localBatch?.running || (fullDashboard() && state.batch?.running));
+      return Boolean(localBatch?.running || (nodeControls() && state.batch?.running));
     }
 
     function batchButtonLabel() {
@@ -768,7 +775,7 @@
     }
 
     function batchButtonDisabled() {
-      if (fullDashboard() && state.batch?.running) return false;
+      if (nodeControls() && state.batch?.running) return false;
       return !state.running || !state.nodes?.length || busy;
     }
 
@@ -787,7 +794,7 @@
     }
 
     function failoverStatusText() {
-      if (!fullDashboard()) return "";
+      if (!nodeControls()) return "";
       const settings = failoverSettings();
       if (!settings.enabled) return "自动切换已关闭";
       if (settings.scope === "specific" && settings.nodeIds.length === 0) {
@@ -874,7 +881,7 @@
     }
 
     function failoverDialog() {
-      if (!failoverOpen || !fullDashboard()) return "";
+      if (!failoverOpen || !nodeControls()) return "";
       return `<dialog class="rule-dialog failover-dialog" id="failover"
         aria-labelledby="failover-title">
         <div class="dialog-head"><h2 id="failover-title">自动切换</h2>
@@ -926,14 +933,14 @@
 
     function nodesCard() {
       const settings = failoverSettings();
-      const autoButton = fullDashboard()
+      const autoButton = nodeControls()
         ? button(settings.enabled ? "自动切换已开启" : "自动切换", "failover-open", "",
           settings.enabled ? "secondary btn-small is-automatic" : "secondary btn-small")
         : "";
       return `<section class="card nodes-card" id="nodes" aria-labelledby="nodes-title">
         <header class="card-head"><div class="card-title"><h2 id="nodes-title">节点</h2>
           <span class="tiny-badge">${state.nodes?.length || 0} 个节点</span></div>
-          <div class="card-tools">${fullDashboard() ? `<span class="select-wrap node-order">
+          <div class="card-tools">${nodeControls() ? `<span class="select-wrap node-order">
             <select data-field="node-order" aria-label="节点排序">
               ${option("default", "默认排序", nodeOrder)}${option("delay", "延迟排序", nodeOrder)}
             </select></span>` : ""}${autoButton}${button(batchButtonLabel(), "batch",
@@ -942,7 +949,7 @@
           <div class="group-selector" role="group" aria-label="SIA 分组选择">${groupButtons()}</div>
           <div class="node-list" aria-live="polite">${nodeRows()}</div>
           <div class="node-status"><span>${escape(group)} · ${state.nodes?.length || 0} 个可选节点</span>
-            ${fullDashboard() ? `<span class="failover-status" data-failover-status>${escape(failoverStatusText())}</span>` : ""}
+            ${nodeControls() ? `<span class="failover-status" data-failover-status>${escape(failoverStatusText())}</span>` : ""}
             <span data-batch-status></span></div>
         </div>
       </section>`;
@@ -1108,6 +1115,8 @@
       if (headerState) headerState.textContent = connectionLabel();
       const headerRouteElement = root.querySelector("[data-header-route]");
       if (headerRouteElement) headerRouteElement.innerHTML = headerRoute();
+      const vpnStatus = root.querySelector("[data-vpn-status]");
+      if (vpnStatus) vpnStatus.textContent = androidVpnState();
       const toggle = root.querySelector("[data-action='start'], [data-action='stop']");
       if (toggle) {
         toggle.dataset.action = state.running ? "stop" : "start";
@@ -1321,7 +1330,7 @@
 
     function batchTest() {
       if (!state?.nodes?.length || (!state.running && !state.batch?.running && !localBatch?.running)) return;
-      if (fullDashboard()) {
+      if (nodeControls()) {
         void mutate({ action: state.batch?.running ? "batch-cancel" : "batch-start" });
         return;
       }
@@ -1330,7 +1339,7 @@
 
     function applyBatchResults(result, id) {
       if (!result || result.id !== id || result.id !== batchPollId ||
-          !fullDashboard() || state?.batch?.id !== id) return false;
+          !nodeControls() || state?.batch?.id !== id) return false;
       const offset = Number(batchAfter || 0);
       const revision = Number(result.revision);
       const done = Number(result.done);
@@ -1390,7 +1399,7 @@
     }
 
     function syncBatchPolling() {
-      if (!fullDashboard()) {
+      if (!nodeControls()) {
         if (batchPolling) batchPollSerial++;
         batchPolling = false;
         batchPollId = "";
@@ -1432,7 +1441,7 @@
     function paintBatchStatus() {
       if (modalOpen()) return;
       const status = root.querySelector("[data-batch-status]");
-      const current = fullDashboard() ? state.batch : localBatch;
+      const current = nodeControls() ? state.batch : localBatch;
       if (status) {
         if (current?.total) {
           status.textContent = current.running
@@ -1752,7 +1761,8 @@
         return;
       }
       if (action === "core-update") {
-        void runCoreOperation(action, target.dataset.engine);
+        if (target.dataset.install === "true") android?.installUpdate();
+        else void runCoreOperation(action, target.dataset.engine);
         return;
       }
       if (action === "rules-open") {

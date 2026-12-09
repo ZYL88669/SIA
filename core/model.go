@@ -17,7 +17,7 @@ import (
 	"strings"
 )
 
-const version = "0.1.22"
+const version = "0.1.23"
 
 const (
 	mainGroup = "节点选择"
@@ -41,6 +41,10 @@ var routingGroups = []string{
 
 func supportsFullDashboard(platform string) bool {
 	return platform == "openwrt" || platform == "windows"
+}
+
+func supportsNodeControls(platform string) bool {
+	return supportsFullDashboard(platform) || platform == "android"
 }
 
 func loadLocalRules(state string) ([]Rule, error) {

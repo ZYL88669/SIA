@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import zipfile
 from pathlib import Path
@@ -9,6 +10,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 DOWNLOADS = ROOT / ".build/downloads"
+
+
+def write_android_versions(package: Path, version: str) -> str:
+    with zipfile.ZipFile(package) as archive:
+        versions = json.loads(archive.read("assets/versions.json"))
+    cores = versions["cores"]
+    if versions["version"] != f"v{version}" or set(cores) != {"mihomo", "sing-box"} or any(
+        re.fullmatch(r"v[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}", tag) is None for tag in cores.values()
+    ):
+        raise SystemExit("Invalid core versions in the Android APK")
+    with package.open("rb") as handle:
+        versions["apk_sha256"] = hashlib.file_digest(handle, "sha256").hexdigest()
+    filename = f"SIA-{version}-Android-versions.json"
+    (DIST / filename).write_text(json.dumps(versions, indent=2) + "\n", encoding="utf-8")
+    return filename
 
 
 def write_source(output: Path, include_references: bool) -> None:
@@ -67,6 +83,8 @@ def main() -> None:
     source = f"SIA-{version}-Source.zip"
     write_source(DIST / source, include_references=not (options.openwrt or options.windows or options.android))
     outputs = (*packages, source)
+    if android[0] in packages:
+        outputs += (write_android_versions(DIST / android[0], version),)
     if not (options.windows or options.android):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         if options.openwrt:

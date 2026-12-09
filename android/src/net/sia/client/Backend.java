@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 
 final class Backend {
     static final String ORIGIN = "http://127.0.0.1:17680";
-    private static Process process;
+    private static volatile Process process;
 
     private Backend() {}
 
@@ -97,6 +97,10 @@ final class Backend {
     static boolean alive() {
         Process current = process;
         return current != null && current.isAlive();
+    }
+
+    static boolean proxyRunning(Context context) throws Exception {
+        return call(context, "/api/vpn-state", null).getBoolean("running");
     }
 
     static synchronized void shutdown(Context context) {

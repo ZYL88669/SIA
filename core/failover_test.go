@@ -338,6 +338,34 @@ func TestFailoverSelectsWhitelistedFastestAndPersists(t *testing.T) {
 	}
 }
 
+func TestAndroidFailoverAndScheduledSelection(t *testing.T) {
+	fixture := &failoverCoreFixture{failCurrent: true}
+	s := newFailoverSupervisor(t, fixture)
+	s.files.platform = "android"
+	s.profile.Periodic = PeriodicTestConfig{Enabled: true, Minutes: 20}
+	state := failoverRuntimeState{}
+	first := s.evaluateFailover(context.Background(), &state)
+	if first.switched {
+		t.Fatal("switched before confirming the failure")
+	}
+	if second := s.evaluateFailover(context.Background(), &state); !second.switched || fixture.now != s.profile.Nodes[1].ID {
+		t.Fatalf("Android did not switch to the allowed node: %+v", second)
+	}
+	if containsString(fixture.delayRequests, s.profile.Nodes[2].ID) {
+		t.Fatal("Android probed a node outside the specified scope")
+	}
+	fixture.failCurrent = false
+	fixture.delays = map[string]int{s.profile.Nodes[0].ID: 24, s.profile.Nodes[1].ID: 150}
+	s.profile.Failover.Scope = "all"
+	cycle, ok := s.failoverCycle()
+	if !ok || !cycle.periodic || cycle.periodicInterval != 20*time.Minute {
+		t.Fatalf("Android periodic test is unavailable: %+v", cycle)
+	}
+	if scheduled := s.evaluatePeriodicTest(context.Background(), cycle); !scheduled.switched || fixture.now != s.profile.Nodes[0].ID {
+		t.Fatalf("Android periodic test did not choose the fastest node: %+v", scheduled)
+	}
+}
+
 func TestFailoverKeepsCurrentWhenItRecoversDuringCandidateProbes(t *testing.T) {
 	fixture := &failoverCoreFixture{failCurrent: true}
 	s := newFailoverSupervisor(t, fixture)

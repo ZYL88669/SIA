@@ -536,13 +536,13 @@ func (s *supervisor) mutate(ctx context.Context, c changes) error {
 	case "core-check", "core-update":
 		return s.startCoreOperationLocked(c.Action, c.Engine)
 	case "batch-start":
-		if !supportsFullDashboard(s.files.platform) {
+		if !supportsNodeControls(s.files.platform) {
 			return errors.New("当前设备不支持此设置")
 		}
 		_, err := s.startBatchLocked()
 		return err
 	case "batch-cancel":
-		if !supportsFullDashboard(s.files.platform) {
+		if !supportsNodeControls(s.files.platform) {
 			return errors.New("当前设备不支持此设置")
 		}
 		s.cancelBatchLocked()
@@ -693,7 +693,7 @@ func (s *supervisor) mutate(ctx context.Context, c changes) error {
 		}
 		p.System = c.Enabled
 	case "failover":
-		if !supportsFullDashboard(s.files.platform) {
+		if !supportsNodeControls(s.files.platform) {
 			return errors.New("当前设备不支持自动切换")
 		}
 		scope := strings.ToLower(strings.TrimSpace(c.Scope))

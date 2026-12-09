@@ -17,6 +17,15 @@ version=$(sed -n 's/^const version = "\([0-9.]*\)".*$/\1/p' core/model.go)
 IFS=. read -r major minor patch <<<"$version"
 version_code=$((major * 1000000 + minor * 1000 + patch))
 ((minor < 1000 && patch < 1000 && version_code > 4 && version_code <= 2100000000))
+read -r mihomo_tag sing_box_tag < <(python3 - <<'PY'
+import json
+from pathlib import Path
+
+urls = {asset['name']: asset['url'] for asset in json.loads(Path('build/assets.json').read_text())}
+print(urls['mihomo-android.gz'].split('/')[-2], urls['sing-box-source.tar.gz'].split('/')[-1])
+PY
+)
+[[ $mihomo_tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && $sing_box_tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
 
 temp=$(mktemp -d)
 trap 'rm -r -- "$temp"' EXIT
@@ -31,7 +40,7 @@ build_native() {
     (
         cd references/sing-box
         "$gobin" build -trimpath -buildmode=pie -tags 'with_utls,with_clash_api,badlinkname,tfogo_checklinkname0' \
-            -ldflags "$flags -checklinkname=0 -X github.com/sagernet/sing-box/constant.Version=1.14.8" \
+            -ldflags "$flags -checklinkname=0 -X github.com/sagernet/sing-box/constant.Version=${sing_box_tag#v}" \
             -o "$temp/libsiasingbox.so" ./cmd/sing-box
     )
     cp -a references/hev-socks5-tunnel "$temp/tunnel"
@@ -50,6 +59,8 @@ cp .build/geo/*.mrs .build/geo/*.srs "$temp/assets/geo/"
 cp .build/cores/android-arm64/mihomo "$temp/zip/lib/arm64-v8a/libsiamihomo.so"
 cp "$output"/*.so "$temp/zip/lib/arm64-v8a/"
 cp -r .build/notices "$temp/assets/licenses"
+printf '{"version":"v%s","cores":{"mihomo":"%s","sing-box":"%s"}}\n' \
+    "$version" "$mihomo_tag" "$sing_box_tag" > "$temp/assets/versions.json"
 
 "$sdk/aapt2" compile --dir android/res -o "$temp/resources.zip"
 "$sdk/aapt2" link --manifest android/AndroidManifest.xml -I "$android_jar" \

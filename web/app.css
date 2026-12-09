@@ -1550,6 +1550,10 @@
 .sia-root .node-order { min-width: 106px; }
 .sia-root .node-order select { min-height: 40px; font-size: 12px; }
 .sia-root .core-update-dialog { width: min(540px, calc(100% - 28px)); }
+.sia-root[data-platform="android"] :is(.core-update-dialog, .failover-dialog) {
+  margin: auto;
+  border-radius: 16px;
+}
 .sia-root .core-update-list {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);

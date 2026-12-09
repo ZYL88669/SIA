@@ -15,6 +15,8 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public final class SiaVpn extends VpnService {
     static final String CONNECT = "net.sia.client.CONNECT";
@@ -25,18 +27,37 @@ public final class SiaVpn extends VpnService {
     static volatile String status = "未连接";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final Runnable check = this::checkConnection;
     private ParcelFileDescriptor tun;
     private boolean tunnelStarted;
-    private final Runnable check = new Runnable() {
-        @Override public void run() {
-            if (!Backend.alive() || !TProxyService.TProxyIsRunning()) {
-                status = "VPN 已断开";
-                stopSelf();
+    private boolean connecting;
+    private boolean destroyed;
+
+    private void checkConnection() {
+        if (!Backend.alive() || !TProxyService.TProxyIsRunning()) {
+            stopSelf();
+            return;
+        }
+        worker.execute(() -> {
+            boolean stopped;
+            try {
+                stopped = !Backend.proxyRunning(this);
+            } catch (Exception ignored) {
+                // The backend may be busy restarting a core while applying settings.
+                scheduleConnectionCheck();
                 return;
             }
-            handler.postDelayed(this, 3000);
-        }
-    };
+            if (stopped) handler.post(() -> { if (!destroyed) stopSelf(); });
+            else scheduleConnectionCheck();
+        });
+    }
+
+    private void scheduleConnectionCheck() {
+        handler.post(() -> {
+            if (!destroyed && tunnelStarted) handler.postDelayed(check, 1500);
+        });
+    }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
@@ -51,8 +72,29 @@ public final class SiaVpn extends VpnService {
         }
         active = true;
         startForeground(NOTIFICATION, notification());
-        if (tun != null) return START_NOT_STICKY;
+        if (connecting || tun != null) return START_NOT_STICKY;
+        connecting = true;
         status = "正在连接 VPN";
+        worker.execute(() -> {
+            try {
+                boolean running = Backend.proxyRunning(this);
+                handler.post(() -> {
+                    if (destroyed) return;
+                    if (running) connect();
+                    else stopSelf();
+                });
+            } catch (Exception error) {
+                handler.post(() -> {
+                    if (destroyed) return;
+                    status = "VPN 连接失败";
+                    stopSelf();
+                });
+            }
+        });
+        return START_NOT_STICKY;
+    }
+
+    private void connect() {
         try {
             String config = "tunnel:\n  mtu: 1500\n  ipv4: 198.18.0.1\n  ipv6: 'fd23:1768::1'\n"
                 + "socks5:\n  address: 127.0.0.1\n  port: 17689\n  udp: 'udp'\n"
@@ -73,8 +115,9 @@ public final class SiaVpn extends VpnService {
         } catch (Exception | LinkageError error) {
             status = "VPN 连接失败";
             stopSelf();
+        } finally {
+            connecting = false;
         }
-        return START_NOT_STICKY;
     }
 
     private Notification notification() {
@@ -99,18 +142,21 @@ public final class SiaVpn extends VpnService {
 
     @Override
     public void onDestroy() {
-        handler.removeCallbacks(check);
-        if (tunnelStarted) {
-            TProxyService.TProxyStopService();
+        destroyed = true;
+        handler.removeCallbacksAndMessages(null);
+        worker.shutdownNow();
+        try {
+            if (tunnelStarted) TProxyService.TProxyStopService();
+        } finally {
             tunnelStarted = false;
+            if (tun != null) {
+                try { tun.close(); } catch (IOException ignored) {}
+                tun = null;
+            }
+            active = false;
+            stopForeground(STOP_FOREGROUND_REMOVE);
+            if (!status.equals("VPN 连接失败")) status = "未连接";
+            super.onDestroy();
         }
-        if (tun != null) {
-            try { tun.close(); } catch (IOException ignored) {}
-            tun = null;
-        }
-        active = false;
-        stopForeground(STOP_FOREGROUND_REMOVE);
-        if (!status.equals("VPN 连接失败") && !status.equals("VPN 已断开")) status = "未连接";
-        super.onDestroy();
     }
 }

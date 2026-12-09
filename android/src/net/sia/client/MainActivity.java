@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.net.VpnService;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
@@ -13,14 +14,22 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.TextView;
+import android.widget.Toast;
 
 public final class MainActivity extends Activity {
     private static final int VPN_PERMISSION = 104;
+    private static final int INSTALL_PERMISSION = 105;
     private WebView web;
+    private boolean vpnPermissionPending;
+    private boolean installPermissionPending;
 
     @Override
     public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        if (saved != null) {
+            vpnPermissionPending = saved.getBoolean("vpnPermissionPending");
+            installPermissionPending = saved.getBoolean("installPermissionPending");
+        }
         Window window = getWindow();
         window.setStatusBarColor(Color.rgb(94, 114, 228));
         window.setNavigationBarColor(Color.rgb(94, 114, 228));
@@ -76,14 +85,25 @@ public final class MainActivity extends Activity {
 
         @JavascriptInterface public void startVPN() {
             runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed() || SiaVpn.active || vpnPermissionPending) return;
                 Intent permission = VpnService.prepare(MainActivity.this);
                 if (permission == null) openVpn();
-                else startActivityForResult(permission, VPN_PERMISSION);
+                else {
+                    vpnPermissionPending = true;
+                    startActivityForResult(permission, VPN_PERMISSION);
+                }
             });
         }
 
         @JavascriptInterface public void stopVPN() {
-            runOnUiThread(() -> stopService(new Intent(MainActivity.this, SiaVpn.class)));
+            runOnUiThread(() -> {
+                vpnPermissionPending = false;
+                stopService(new Intent(MainActivity.this, SiaVpn.class));
+            });
+        }
+
+        @JavascriptInterface public void installUpdate() {
+            runOnUiThread(MainActivity.this::installUpdate);
         }
     }
 
@@ -91,10 +111,39 @@ public final class MainActivity extends Activity {
         startForegroundService(new Intent(this, SiaVpn.class).setAction(SiaVpn.CONNECT));
     }
 
+    private void installUpdate() {
+        if (isFinishing() || isDestroyed() || installPermissionPending) return;
+        if (getPackageManager().canRequestPackageInstalls()) {
+            AndroidUpdate.install(getApplicationContext());
+            return;
+        }
+        Intent permission = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+            Uri.fromParts("package", getPackageName(), null));
+        try {
+            startActivityForResult(permission, INSTALL_PERMISSION);
+            installPermissionPending = true;
+        } catch (android.content.ActivityNotFoundException | SecurityException error) {
+            Toast.makeText(this, "请在系统设置中允许 SIA 安装应用", Toast.LENGTH_LONG).show();
+        }
+    }
+
     @Override
     protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (request == VPN_PERMISSION && result == RESULT_OK) openVpn();
+        if (request == VPN_PERMISSION && vpnPermissionPending) {
+            vpnPermissionPending = false;
+            if (result == RESULT_OK) openVpn();
+        } else if (request == INSTALL_PERMISSION && installPermissionPending) {
+            installPermissionPending = false;
+            if (getPackageManager().canRequestPackageInstalls()) installUpdate();
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle saved) {
+        super.onSaveInstanceState(saved);
+        saved.putBoolean("vpnPermissionPending", vpnPermissionPending);
+        saved.putBoolean("installPermissionPending", installPermissionPending);
     }
 
     @Override

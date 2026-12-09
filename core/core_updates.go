@@ -55,13 +55,14 @@ type coreVersionView struct {
 }
 
 type coreUpdatesView struct {
-	Cores       []coreVersionView `json:"cores"`
-	RuleLibrary coreVersionView   `json:"rule_library"`
-	Application coreVersionView   `json:"application"`
-	Phase       string            `json:"phase,omitempty"`
-	Engine      string            `json:"engine,omitempty"`
-	Message     string            `json:"message,omitempty"`
-	Failed      bool              `json:"failed,omitempty"`
+	Cores          []coreVersionView `json:"cores"`
+	RuleLibrary    coreVersionView   `json:"rule_library"`
+	Application    coreVersionView   `json:"application"`
+	AndroidPackage string            `json:"android_package,omitempty"`
+	Phase          string            `json:"phase,omitempty"`
+	Engine         string            `json:"engine,omitempty"`
+	Message        string            `json:"message,omitempty"`
+	Failed         bool              `json:"failed,omitempty"`
 }
 
 func bundledCoreVersion(engine string) string {
@@ -73,7 +74,8 @@ func bundledCoreVersion(engine string) string {
 
 func coreUpdatesSupported(platform string) bool {
 	return (platform == "windows" && runtime.GOOS == "windows" && runtime.GOARCH == "amd64") ||
-		(platform == "openwrt" && runtime.GOOS == "linux" && runtime.GOARCH == "arm64")
+		(platform == "openwrt" && runtime.GOOS == "linux" && runtime.GOARCH == "arm64") ||
+		(platform == "android" && runtime.GOOS == "android" && runtime.GOARCH == "arm64")
 }
 
 func coreInstallRoot(state, engine string) string {
@@ -106,6 +108,10 @@ func (s *supervisor) viewCoreUpdatesLocked() coreUpdatesView {
 	s.refreshSoftwareUpdateLocked()
 	state := &s.coreUpdates
 	view := coreUpdatesView{Phase: state.phase, Engine: state.engine, Message: state.message, Failed: state.failed}
+	android := s.files.platform == "android"
+	if android {
+		view.AndroidPackage = cachedAndroidPackage(s.files.state, state.release[siaUpdateItem])
+	}
 	for _, engine := range coreEngines {
 		installed, checked := state.current[engine]
 		if !checked {
@@ -115,10 +121,17 @@ func (s *supervisor) viewCoreUpdatesLocked() coreUpdatesView {
 			}
 		}
 		latest := state.release[engine].tag
-		view.Cores = append(view.Cores, coreVersionView{
+		item := coreVersionView{
 			Engine: engine, Installed: installed, Latest: latest, Error: state.errors[engine],
 			CanUpdate: latest != "" && (installed == "" || newerCoreTag(latest, installed)),
-		})
+		}
+		if android {
+			item.Notice = "随新版 SIA 安装包更新"
+			if item.CanUpdate && view.AndroidPackage != "" {
+				item.Notice = "下载完成，可打开 Android 安装"
+			}
+		}
+		view.Cores = append(view.Cores, item)
 	}
 	rules := state.rulesInstalled.Release
 	installed, latest := rules.versionLabel(), state.rulesLatest.versionLabel()
@@ -134,6 +147,9 @@ func (s *supervisor) viewCoreUpdatesLocked() coreUpdatesView {
 		Engine: siaUpdateItem, Installed: "v" + version, Latest: siaLatest,
 		CanUpdate: newerCoreTag(siaLatest, "v"+version), Error: state.errors[siaUpdateItem],
 		Notice: state.softwareNotice,
+	}
+	if view.AndroidPackage != "" {
+		view.Application.Notice = "下载完成，可打开 Android 安装"
 	}
 	return view
 }
@@ -168,16 +184,20 @@ func (s *supervisor) startCoreOperationLocked(action, engine string) error {
 		go s.updateRuleLibrary(state.rulesLatest, proxyAvailable)
 		return nil
 	}
-	if engine == siaUpdateItem {
+	if engine == siaUpdateItem || s.files.platform == "android" {
+		if engine != siaUpdateItem && (coreRepository(engine) == "" ||
+			!newerCoreTag(state.release[engine].tag, state.current[engine])) {
+			return errors.New("当前 Android 发布版没有此核心的更新")
+		}
 		release := state.release[siaUpdateItem]
 		if !newerCoreTag(release.tag, "v"+version) {
 			return errors.New("请重新打开更新管理检查 SIA 版本")
 		}
-		state.phase, state.engine, state.message, state.failed = "downloading", siaUpdateItem, "", false
+		state.phase, state.engine, state.message, state.failed = "downloading", engine, "", false
 		state.softwareNotice = ""
-		delete(state.errors, siaUpdateItem)
+		delete(state.errors, engine)
 		state.work.Add(1)
-		go s.updateSIA(release, proxyAvailable)
+		go s.updateSIA(engine, release, proxyAvailable)
 		return nil
 	}
 	if coreRepository(engine) == "" {
@@ -229,6 +249,8 @@ func (s *supervisor) checkCoreReleases(paths map[string]string, proxyAvailable b
 		release         coreRelease
 		rules           libraryRelease
 		err             error
+		androidCores    map[string]string
+		androidError    error
 	}
 	count := len(coreEngines) + 2
 	results := make(chan checkResult, count)
@@ -236,6 +258,13 @@ func (s *supervisor) checkCoreReleases(paths map[string]string, proxyAvailable b
 	for _, engine := range coreEngines {
 		go func() {
 			installed := installedCoreVersion(ctx, paths[engine], engine)
+			if platform == "android" {
+				if installed == "" {
+					installed = bundledCoreVersion(engine)
+				}
+				results <- checkResult{item: engine, installed: installed}
+				return
+			}
 			release, err := fetchCoreRelease(ctx, engine, platform, runtime.GOARCH, proxyAvailable)
 			results <- checkResult{item: engine, installed: installed, release: release, err: err}
 		}()
@@ -248,14 +277,23 @@ func (s *supervisor) checkCoreReleases(paths map[string]string, proxyAvailable b
 		results <- checkResult{item: ruleLibraryItem, rules: rules, err: err}
 	}()
 	go func() {
-		release, err := fetchSIARelease(ctx, platform, "latest", proxyAvailable)
-		results <- checkResult{item: siaUpdateItem, installed: "v" + version, release: release, err: err}
+		result := checkResult{item: siaUpdateItem, installed: "v" + version}
+		info, err := fetchSIAReleaseInfo(ctx, "latest", proxyAvailable)
+		if err == nil {
+			result.release, err = selectSIARelease(info, platform)
+		}
+		result.err = err
+		if platform == "android" && err == nil && newerCoreTag(info.Tag, result.installed) {
+			result.androidCores, result.androidError = fetchAndroidCoreVersions(ctx, info, result.release, proxyAvailable)
+		}
+		results <- result
 	}()
 
 	current := make(map[string]string, count)
 	releases := make(map[string]coreRelease, count)
 	failures := make(map[string]string)
 	var rules libraryRelease
+	var androidCheck checkResult
 	for range count {
 		result := <-results
 		current[result.item] = result.installed
@@ -265,6 +303,23 @@ func (s *supervisor) checkCoreReleases(paths map[string]string, proxyAvailable b
 			rules = result.rules
 		} else {
 			releases[result.item] = result.release
+		}
+		if platform == "android" && result.item == siaUpdateItem {
+			androidCheck = result
+		}
+	}
+	if platform == "android" {
+		for _, engine := range coreEngines {
+			switch {
+			case androidCheck.err != nil:
+				failures[engine] = androidCheck.err.Error()
+			case androidCheck.androidError != nil:
+				failures[engine] = androidCheck.androidError.Error()
+			case androidCheck.androidCores != nil:
+				releases[engine] = coreRelease{tag: androidCheck.androidCores[engine]}
+			default:
+				releases[engine] = coreRelease{tag: current[engine]}
+			}
 		}
 	}
 	s.mu.Lock()

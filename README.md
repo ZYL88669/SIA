@@ -1,6 +1,6 @@
 # SIA
 
-SIA 是面向桌面和路由器的订阅与分流管理工具。导入订阅后，可以用浏览器管理节点、查看连接流向、设置自动切换，并在 Mihomo 与 sing-box 之间选择。
+SIA 是面向 Windows、OpenWrt 和 Android 的订阅与分流管理工具。导入订阅后，可以管理节点、设置自动切换，并在 Mihomo 与 sing-box 之间选择。
 
 - **Windows** · 托盘管理与本地浏览器控制台。
 - **OpenWrt** · LuCI 控制台，支持所有局域网设备或指定 IPv4 地址分流。
@@ -12,13 +12,14 @@ SIA 是面向桌面和路由器的订阅与分流管理工具。导入订阅后�
 
 ## 安装
 
-v0.1.22 提供 Windows x64、NanoPi R28S 和 Android 安装包。[下载与 SHA-256 校验文件](https://github.com/ZYL88669/SIA/releases/tag/v0.1.22)
+- Windows x64 和 NanoPi R28S 可从 [v0.1.22 下载](https://github.com/ZYL88669/SIA/releases/tag/v0.1.22)。
+- Android 可从 [v0.1.23 下载](https://github.com/ZYL88669/SIA/releases/tag/v0.1.23)。
 
 | 设备 | 安装包 | 要求 |
 | --- | --- | --- |
 | NanoPi R28S | SIA-0.1.22-OpenWrt-NanoPi-R28S-aarch64_generic.apk | FriendlyWrt/OpenWrt 25.12 系列，apk-tools 3.x，软件包架构为 aarch64_generic，已启用 LuCI |
 | Windows | SIA-0.1.22-Windows-x64-Setup.exe 或 SIA-0.1.22-Windows-x64-Portable.zip | Windows 10/11 x64 |
-| Android | SIA-0.1.22-Android-arm64-v8a.apk | Android 8.0（API 26）及以上，arm64-v8a |
+| Android | SIA-0.1.23-Android-arm64-v8a.apk | Android 8.0（API 26）及以上，arm64-v8a |
 
 本地构建产物位于 `dist/`。使用同版本的 SHA256SUMS 文件核对哈希。Windows 安装器未做 Authenticode 签名。
 
@@ -64,7 +65,8 @@ Android 安装包支持 Android 8.0（API 26）及以上版本的 arm64-v8a 设�
 
 1. 安装 Android 专用 APK，打开 SIA 后导入订阅。
 2. 选节点并启动代理，按系统提示授权 VPN。已启动代理时也可用「连接 VPN」重新发起授权。
-3. 在 SIA 停止代理，或从 Android VPN 通知断开。使用通知断开后可在 SIA 重新连接 VPN。
+3. 在 SIA 停止代理会同时断开 VPN。也可通过 VPN 通知断开，再回到 SIA 点击「连接 VPN」。
+4. 在「节点」可切换默认排序和延迟排序，或开启自动切换。支持指定候选节点和按设定间隔测速择优。
 
 ### Linux
 
@@ -85,15 +87,15 @@ sia launch
 - 规则模式按自定义规则、设备本地规则、内置规则、地域规则的顺序匹配。其余中国域名与中国目的 IP 使用直连，其他连接走「节点选择」。全局模式采用「节点选择」，直连模式使用直接出口。
 - Windows 和 OpenWrt 自带 456 条分流规则，可在「订阅 → 管理规则」查看。前 312 条沿用原规则和顺序，后 144 条补充常用服务。本地已有同类型、同值的规则会优先匹配。
 - 测速需要启动核心。单个测速和批量测速均通过实际节点发出请求。
-- Windows 和 OpenWrt 的节点列表可切换「默认排序」和「延迟排序」。选择延迟排序会启动一次批量测速，完成后按延迟从低到高排列。无响应的节点显示在末尾。
+- Windows、OpenWrt 和 Android 的节点列表可切换「默认排序」和「延迟排序」。选择延迟排序会启动一次批量测速，完成后按延迟从低到高排列。无响应的节点显示在末尾。
 
 ### 更新管理
 
 在「当前设备 → 更新管理」打开弹窗，SIA 自动查询各项最新版本。选择某一项的「更新」开始下载。
 
-- **Mihomo、sing-box** · 使用各自 GitHub 仓库的稳定版。正在使用的核心完成更新时，代理会短暂重启。
+- **Mihomo、sing-box** · Windows 和 OpenWrt 使用各自 GitHub 仓库的稳定版。Android 查询新版 SIA 安装包中的核心版本，通过覆盖安装完成更新。
 - **规则库** · 更新中国域名和 IP 数据，校验通过后应用到两种核心。失败时恢复原库。
-- **SIA 软件** · 通过 SIA 的 GitHub Releases 获取当前设备的安装包。Windows 打开安装向导。OpenWrt 校验签名并在升级后恢复代理运行状态，升级失败时恢复上一个已发布的版本。
+- **SIA 软件** · 通过 SIA 的 GitHub Releases 获取当前设备的安装包。Android 下载后点击「安装」并确认系统提示。Windows 打开安装向导。OpenWrt 校验签名并在升级后恢复代理运行状态，升级失败时恢复上一个已发布的版本。
 
 ### 本地配置
 
@@ -119,7 +121,7 @@ OpenWrt 和 Windows 默认显示「启停」。选择「运行」可看日常操
 
 准备好 Go、NSIS 和 Windows 核心资源后，运行 `bash build/package.sh windows`。运行 `python3 build/release.py --windows` 生成源码归档和 SHA-256 清单。
 
-准备好 Android SDK、NDK 和核心资源后，运行 `bash build/android.sh`。运行 `bash build/verify-release.sh --android` 检查 APK，运行 `python3 build/release.py --android` 生成 SHA-256 清单。
+准备好 Android SDK、NDK 和核心资源后，运行 `bash build/android.sh`。运行 `bash build/verify-release.sh --android` 检查 APK，运行 `python3 build/release.py --android` 生成 SHA-256 清单和 `SIA-<version>-Android-versions.json`。GitHub Release 同时上传 APK 和对应的版本文件，供 Android 查询内核更新。
 
 发布构建可分别运行 `bash build/verify-openwrt.sh` 和 `bash build/verify-release.sh`。前者使用 OpenWrt SDK 的 apk-tools 验签、检查架构并解包核对文件；后者检查 Android 签名和 ARM64 ELF、Debian 架构、Windows 安装器内容，并运行 Linux 双核心回环回归。
 

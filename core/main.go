@@ -157,13 +157,17 @@ func (s *supervisor) handler(panel string, key string, shutdown func()) http.Han
 			s.mu.Lock()
 			defer s.mu.Unlock()
 			writeJSON(w, http.StatusOK, s.status())
+		case r.Method == "GET" && r.URL.Path == "/api/vpn-state" && s.files.platform == "android":
+			s.mu.Lock()
+			defer s.mu.Unlock()
+			writeJSON(w, http.StatusOK, fields{"running": s.runningLocked() && s.coreReady})
 		case r.Method == "GET" && r.URL.Path == "/api/telemetry" && supportsFullDashboard(s.files.platform):
 			writeJSON(w, http.StatusOK, s.telemetry(r.Context()))
 		case r.Method == "GET" && r.URL.Path == "/api/core-updates" && coreUpdatesSupported(s.files.platform):
 			s.mu.Lock()
 			defer s.mu.Unlock()
 			writeJSON(w, http.StatusOK, s.viewCoreUpdatesLocked())
-		case r.Method == "GET" && r.URL.Path == "/api/batch" && supportsFullDashboard(s.files.platform):
+		case r.Method == "GET" && r.URL.Path == "/api/batch" && supportsNodeControls(s.files.platform):
 			id, after := r.URL.Query().Get("id"), r.URL.Query().Get("after")
 			if err := validateBatchID(id); err != nil {
 				failure(w, http.StatusBadRequest, err.Error())
@@ -271,11 +275,15 @@ func servePanel(parent context.Context, opt options, listener net.Listener, read
 	ctx, cancel := signal.NotifyContext(parent, shutdownSignals()...)
 	defer cancel()
 	if coreUpdatesSupported(opt.platform) {
-		s.files.loadCoreInstalls()
+		if opt.platform != "android" {
+			s.files.loadCoreInstalls()
+		} else {
+			pruneAndroidUpdateCache(opt.state, "")
+		}
 		s.loadRuleLibrary()
 		s.coreUpdates.context = ctx
 	}
-	if supportsFullDashboard(opt.platform) {
+	if supportsNodeControls(opt.platform) {
 		s.startFailoverMonitor(ctx)
 	}
 	server := &http.Server{
